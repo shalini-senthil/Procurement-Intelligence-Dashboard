@@ -8,22 +8,22 @@ Using synthetically generated datasets, the project demonstrates how data from m
 
 ## Project Objectives 
 
-• Consolidate purchase orders, suppliers, inventory, goods receipts, and invoices from multiple source files.
-• Transform and prepare datasets using Google BigQuery and Power Query.
-• Develop a dimensional data model using fact and dimension tables. 
-• Analyse procurement performance across procurement activities.
-• Present procurement analysis through interactive Power BI reports.
+- Consolidate purchase orders, suppliers, inventory, goods receipts, and invoices from multiple source files.
+- Transform and prepare datasets using Google BigQuery and Power Query.
+- Develop a dimensional data model using fact and dimension tables. 
+- Analyse procurement performance across procurement activities.
+- Present procurement analysis through interactive Power BI reports.
 
 ## Data Sources 
 
 The project uses synthetically generated data created with AI for demonstration and analytical purposes.
 
 The source datasets are provided as Excel files and cover:
-• Purchase Orders
-• Suppliers
-• Inventory
-• Goods Receipts
-• Invoices
+- Purchase Orders
+- Suppliers
+- Inventory
+- Goods Receipts
+- Invoices
 
 The source data was transformed and prepared in Google BigQuery before being used in the Power BI semantic model.
 The transformed datasets are provided as CSV files and cover:
@@ -35,30 +35,30 @@ The transformed datasets are provided as CSV files and cover:
 
 ## Tools and Technologies
 
-• Microsoft Power BI
-• Power Query (M) 
-• DAX 
-• Power BI Project format (PBIP) 
-• Git and GitHub
-• Google BigQuery (SQL)
+- Microsoft Power BI
+- Power Query (M) 
+- DAX 
+- Power BI Project format (PBIP) 
+- Git and GitHub
+- Google BigQuery (SQL)
 
 ## Data Model
 
 The semantic model follows a dimensional modelling approach, separating transactional data from descriptive attributes.
 
 Fact Tables
-• Fact PurchaseOrders
-• Fact Invoice
-• Fact Inventory
-• Fact GoodsReceipt
+- Fact PurchaseOrders
+- Fact Invoice
+- Fact Inventory
+- Fact GoodsReceipt
 
 Dimension Tables
-• Dim MaterialCode
-• Dim PurchaseOrders
-• Dim Site
-• Dim Suppliers
-• Dim Warehouse
-• Date
+- Dim MaterialCode
+- Dim PurchaseOrders
+- Dim Site
+- Dim Suppliers
+- Dim Warehouse
+- Date
 
 ## Repository Structure
 
