@@ -1,0 +1,32 @@
+model Model
+	culture: en-GB
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-GB
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["Raw Inventory","Raw Invoice","Raw GoodsReceipt","Raw PurchaseOrders","Raw Suppliers","Fact Inventory","Dim Warehouse","Dim MaterialCode","Dim Site","Fact Invoice","Fact GoodsReceipt","Fact PurchaseOrders","Fact Suppliers","Dim Suppliers","Dim PurchaseOrders"]
+
+annotation PBI_ProTooling = ["TMDLView_Desktop","DevMode"]
+
+ref table Date
+ref table 'Fact Inventory'
+ref table DateTableTemplate_931b7cd6-5eca-4e4b-8a76-bd8dabc3428b
+ref table 'Dim Warehouse'
+ref table 'Dim MaterialCode'
+ref table 'Dim Site'
+ref table 'Fact Invoice'
+ref table 'Fact GoodsReceipt'
+ref table LocalDateTable_6e47c625-48e2-4e42-9ba0-b44e058668cb
+ref table 'Fact PurchaseOrders'
+ref table 'Fact Suppliers'
+ref table 'Dim Suppliers'
+ref table 'Dim PurchaseOrders'
+ref table 'Open PO Threshold'
+
+ref cultureInfo en-GB
+

@@ -1,0 +1,40 @@
+table 'Dim MaterialCode'
+	lineageTag: a9d00e3a-4b42-4354-813a-01584be78f20
+
+	measure 'Criticality Count' =
+			
+			DISTINCTCOUNT('Dim MaterialCode'[item_criticality])
+		formatString: 0
+		lineageTag: 198c2463-58be-450b-be94-43cd92c29c5b
+
+	column material_code
+		dataType: string
+		lineageTag: 6c5b2a5f-1951-46d2-a6c5-26eae34d21ce
+		summarizeBy: none
+		sourceColumn: material_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column item_criticality
+		dataType: string
+		lineageTag: 4c1e3415-b699-4ebe-8210-ff48526c349c
+		summarizeBy: none
+		sourceColumn: item_criticality
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Dim MaterialCode' = m
+		mode: import
+		source =
+				let
+				    Source = #"Raw Inventory",
+				    #"Removed Duplicates" = Table.Distinct(Source),
+				    #"Removed Other Columns" = Table.SelectColumns(#"Removed Duplicates",{"material_code", "item_criticality"}),
+				    #"Removed Duplicates1" = Table.Distinct(#"Removed Other Columns")
+				in
+				    #"Removed Duplicates1"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

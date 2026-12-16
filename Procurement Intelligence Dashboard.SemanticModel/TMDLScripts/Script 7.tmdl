@@ -1,0 +1,72 @@
+createOrReplace
+
+	table Date
+		lineageTag: dd1a99c7-6be9-44ea-9032-73bae049d357
+		dataCategory: Time
+
+		column Date
+			isKey
+			formatString: General Date
+			lineageTag: e5a2bed1-b2c8-4839-8380-74e4f92db758
+			summarizeBy: none
+			isNameInferred
+			sourceColumn: [Date]
+
+			annotation SummarizationSetBy = Automatic
+
+		column Year
+			formatString: 0
+			lineageTag: e133f652-8ffd-4a30-bc2a-6a863720e2a4
+			summarizeBy: sum
+			isNameInferred
+			sourceColumn: [Year]
+
+			annotation SummarizationSetBy = Automatic
+
+		column 'Month Number'
+			formatString: 0
+			lineageTag: ca1930a6-ae7b-4ebb-ad7a-3ad665628085
+			summarizeBy: sum
+			isNameInferred
+			sourceColumn: [Month Number]
+
+			annotation SummarizationSetBy = Automatic
+
+		column 'Month Name'
+			lineageTag: 210c559b-a3f0-400e-be8c-348d2435d6fa
+			summarizeBy: none
+			isNameInferred
+			sourceColumn: [Month Name]
+
+			annotation SummarizationSetBy = Automatic
+
+		column 'Month Year'
+			lineageTag: c0cfdc69-99d5-4771-8bcf-5c498240022d
+			summarizeBy: none
+			isNameInferred
+			sourceColumn: [Month Year]
+
+			annotation SummarizationSetBy = Automatic
+
+		column Quarter
+			lineageTag: 5ce0e625-8144-42ef-84ed-56301701daa2
+			summarizeBy: none
+			isNameInferred
+			sourceColumn: [Quarter]
+
+			annotation SummarizationSetBy = Automatic
+
+		partition Date = calculated
+			mode: import
+			source =
+					ADDCOLUMNS(
+					    CALENDAR(DATE(2025,09,01), DATE(2026,10,31)),
+					    "Year", YEAR([Date]),
+					    "Month Number", MONTH([Date]),
+					    "Month Name", FORMAT([Date], "MMMM"),
+					    "Month Year", FORMAT([Date], "MMM YYYY"),
+					    "Quarter", "Q" & QUARTER([Date])
+					)
+
+		annotation PBI_Id = 42a902b5c87543d19bb32222e530265c
+

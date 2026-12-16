@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "Procurement Intelligence Dashboard"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "7926a593-36a0-4b4e-983d-590a0db37145"
+  }
+}

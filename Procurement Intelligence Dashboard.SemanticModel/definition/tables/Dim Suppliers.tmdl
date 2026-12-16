@@ -1,0 +1,56 @@
+table 'Dim Suppliers'
+	lineageTag: 29f169ee-1933-4777-812c-e8b9f033825a
+
+	column supplier_id
+		dataType: string
+		lineageTag: ed1810d5-54e0-417e-8284-c49001a79363
+		summarizeBy: none
+		sourceColumn: supplier_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column supplier_name
+		dataType: string
+		lineageTag: 6fdd2c58-4de2-45f5-ae17-682d4357e56d
+		summarizeBy: none
+		sourceColumn: supplier_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column supplier_category
+		dataType: string
+		lineageTag: b1f9c5af-ba47-4092-9280-fa0e6004cb98
+		summarizeBy: none
+		sourceColumn: supplier_category
+
+		annotation SummarizationSetBy = Automatic
+
+	column region
+		dataType: string
+		lineageTag: 5fafc31f-a360-4844-9a99-0cfb5394a59c
+		summarizeBy: none
+		sourceColumn: region
+
+		annotation SummarizationSetBy = Automatic
+
+	column contract_type
+		dataType: string
+		lineageTag: 3b12efd9-d510-4032-88c7-bb55d56033ff
+		summarizeBy: none
+		sourceColumn: contract_type
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Dim Suppliers' = m
+		mode: import
+		source =
+				let
+				    Source = #"Raw Suppliers",
+				    #"Removed Columns" = Table.RemoveColumns(Source,{"agreed_lead_time_days"})
+				in
+				    #"Removed Columns"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

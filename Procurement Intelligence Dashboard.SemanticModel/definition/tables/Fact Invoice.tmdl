@@ -1,0 +1,168 @@
+table 'Fact Invoice'
+	lineageTag: be1464a2-106f-48fe-af9e-cb45b5a081fd
+
+	measure 'Invoice Variance' = ```
+			
+			SUM('Fact Invoice'[Invoice Value GBP]) -
+			SUMX('Fact Invoice', 
+			LOOKUPVALUE(
+			    'Fact PurchaseOrders'[PO Value GBP],
+			    'Fact PurchaseOrders'[po_number],
+			    'Fact Invoice'[po_number]
+			    ))
+			```
+		formatString: "£"#,0.00;-"£"#,0.00;"£"#,0.00
+		lineageTag: 4f32eb8d-3279-43dd-acd4-0881b9003ff3
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-GB"}
+
+	measure 'Total Invoice Value' =
+			
+			SUM('Fact Invoice'[Invoice Value GBP])
+		lineageTag: 6d461f6b-263a-4337-a22c-b37b06eabf0c
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Invoices with Missing POs' = ```
+			
+			COALESCE(
+			    COUNTROWS(
+			        FILTER(
+			            'Fact Invoice', 
+			        ISBLANK(
+			            LOOKUPVALUE(
+			                'Fact PurchaseOrders'[po_number], 
+			                'Fact PurchaseOrders'[po_number], 
+			                'Fact Invoice'[po_number]
+			                )
+			            )
+			        )
+			    ),
+			    0
+			)
+			```
+		formatString: 0
+		lineageTag: 8a4ed587-8a40-4700-ad0d-01efe890639c
+
+	measure 'Invoice Count' = DISTINCTCOUNT('Fact Invoice'[invoice_number])
+		formatString: 0
+		lineageTag: 4997dc89-c9d4-49cb-8a3a-4bc3d970c39a
+
+	measure 'Invoice Mismatch' =
+			
+			COUNTROWS(
+			    FILTER('Fact Invoice',
+			     [Invoice Variance] <> 0
+			))
+		formatString: 0
+		lineageTag: a5e17abf-a245-4186-abf6-5569b11bedaf
+
+	measure 'Invoices Above PO Value' = ```
+			
+			COUNTROWS(
+			    FILTER(
+			        'Fact Invoice', 
+			        'Fact Invoice'[Invoice Value GBP] >
+			        LOOKUPVALUE(
+			            'Fact PurchaseOrders'[PO Value GBP],
+			            'Fact PurchaseOrders'[po_number],
+			            'Fact Invoice'[po_number]
+			        )
+			    )
+			)
+			```
+		formatString: 0
+		lineageTag: 4d4d443f-8c7e-48b8-b654-ef95a6b564a0
+
+	column invoice_number
+		dataType: string
+		lineageTag: 9af48854-04e0-4b50-9c37-df5025c27ff6
+		summarizeBy: none
+		sourceColumn: invoice_number
+
+		annotation SummarizationSetBy = Automatic
+
+	column supplier_id
+		dataType: string
+		lineageTag: 3763d234-0d15-4c7d-a184-10cf4c8640f6
+		summarizeBy: none
+		sourceColumn: supplier_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column po_number
+		dataType: string
+		lineageTag: ceee2099-7f01-4a50-8ee8-27f11e484b83
+		summarizeBy: none
+		sourceColumn: po_number
+
+		annotation SummarizationSetBy = Automatic
+
+	column invoice_date
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 1b46849c-f243-4daa-a145-a72d02364c58
+		summarizeBy: none
+		sourceColumn: invoice_date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column invoice_value
+		dataType: double
+		lineageTag: 3fca4477-7eb8-4e8f-a59e-9cc1a79070ec
+		summarizeBy: sum
+		sourceColumn: invoice_value
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column currency
+		dataType: string
+		lineageTag: 65980eac-e03c-4224-9922-5d08c3a7543e
+		summarizeBy: none
+		sourceColumn: currency
+
+		annotation SummarizationSetBy = Automatic
+
+	column payment_status
+		dataType: string
+		lineageTag: 7e8948f3-6b76-4171-b2ea-29a7e653aae9
+		summarizeBy: none
+		sourceColumn: payment_status
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Invoice Value GBP' = ```
+			
+			SWITCH(
+			    'Fact Invoice'[currency],
+			    "GBP", 'Fact Invoice'[invoice_value],
+			    "QAR", 'Fact Invoice'[invoice_value] / 4.95,
+			    "USD", 'Fact Invoice'[invoice_value] * 0.7552,
+			    "EUR", 'Fact Invoice'[invoice_value] * 4.28,
+			    BLANK()
+			     ) 
+			```
+		formatString: "£"#,0.00;-"£"#,0.00;"£"#,0.00
+		lineageTag: ad5aa7c9-92c5-4386-afec-0beca441c434
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-GB"}
+
+	partition 'Fact Invoice' = m
+		mode: import
+		source =
+				let
+				    Source = #"Raw Invoice"
+				in
+				    Source
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

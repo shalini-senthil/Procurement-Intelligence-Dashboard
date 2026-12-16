@@ -1,0 +1,28 @@
+table 'Dim Site'
+	lineageTag: 462afd72-700f-421c-9e00-197f4d7445c6
+
+	column site_id
+		dataType: string
+		lineageTag: c591affe-ba94-41f7-baff-cd5783584e9f
+		summarizeBy: none
+		sourceColumn: site_id
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Dim Site' = m
+		mode: import
+		source =
+				let
+				    Source = GoogleBigQuery.Database([Implementation="2.0"]),
+				    #"procurement-dashboard-509118_Database" = Source{[Name="procurement-dashboard-509118",Kind="Database"]}[Data],
+				    procurement_inventory_data_Schema = #"procurement-dashboard-509118_Database"{[Name="procurement_inventory_data",Kind="Schema"]}[Data],
+				    inventory_master_Table = procurement_inventory_data_Schema{[Name="inventory_master",Kind="Table"]}[Data],
+				    #"Removed Other Columns" = Table.SelectColumns(inventory_master_Table,{"site_id"}),
+				    #"Removed Duplicates" = Table.Distinct(#"Removed Other Columns")
+				in
+				    #"Removed Duplicates"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,33 @@
+table 'Dim Warehouse'
+	lineageTag: 1d46cde3-da94-46ba-8f4a-9661f829e1e4
+
+	column warehouse_id
+		dataType: string
+		lineageTag: 16f9706c-4549-4906-8467-b51adeff274a
+		summarizeBy: none
+		sourceColumn: warehouse_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column warehouse_location
+		dataType: string
+		lineageTag: 64e7745f-f8d8-4931-b851-e71456c0cbd9
+		summarizeBy: none
+		sourceColumn: warehouse_location
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Dim Warehouse' = m
+		mode: import
+		source =
+				let
+				    Source = #"Raw Inventory",
+				    #"Removed Other Columns" = Table.SelectColumns(Source,{"warehouse_id", "warehouse_location"}),
+				    #"Removed Duplicates" = Table.Distinct(#"Removed Other Columns")
+				in
+				    #"Removed Duplicates"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

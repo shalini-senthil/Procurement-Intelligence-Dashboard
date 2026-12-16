@@ -1,0 +1,19 @@
+**/.pbi/localSettings.json
+**/.pbi/cache.abf
+**/.pbi/temporaryState.json
+
+# Power BI Desktop backup files
+*.pbix
+*.pbit
+*.bak
+
+# Temporary and system files
+*.tmp
+*.temp
+*.log
+.DS_Store
+Thumbs.db
+
+#Folders 
+/archive/
+/Raw Files/

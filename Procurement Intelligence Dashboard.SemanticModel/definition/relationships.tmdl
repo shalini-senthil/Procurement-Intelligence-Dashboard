@@ -1,0 +1,89 @@
+relationship 30b3fa91-3a76-4731-89f3-b2420939d3fa
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'Fact GoodsReceipt'.receipt_date
+	toColumn: LocalDateTable_6e47c625-48e2-4e42-9ba0-b44e058668cb.Date
+
+relationship 057bcb2c-9bd0-e393-15f4-8fb88c811d6e
+	crossFilteringBehavior: bothDirections
+	fromCardinality: one
+	fromColumn: 'Fact Suppliers'.supplier_id
+	toColumn: 'Dim Suppliers'.supplier_id
+
+relationship 898d8f5c-96da-6475-eaa9-d283b7ef97ec
+	fromColumn: 'Fact Invoice'.supplier_id
+	toColumn: 'Dim Suppliers'.supplier_id
+
+relationship 5afc7a0b-2857-400c-c605-5f3bf8c06d67
+	fromColumn: 'Fact Inventory'.warehouse_id
+	toColumn: 'Dim Warehouse'.warehouse_id
+
+relationship 25f87126-22c0-db16-02a6-f8a865764f3f
+	fromColumn: 'Fact Inventory'.material_code
+	toColumn: 'Dim MaterialCode'.material_code
+
+relationship 64f13c85-14e8-a2bb-fe05-6083aab6ce29
+	fromColumn: 'Fact GoodsReceipt'.supplier_id
+	toColumn: 'Dim Suppliers'.supplier_id
+
+relationship b7e0c77a-762e-3f6f-50fb-27de97342acd
+	fromColumn: 'Fact GoodsReceipt'.site_id
+	toColumn: 'Dim Site'.site_id
+
+relationship 95ebc145-2158-8640-735d-a5b923ce9bde
+	fromColumn: 'Fact PurchaseOrders'.site_id
+	toColumn: 'Dim Site'.site_id
+
+relationship 86741e0d-b4a1-c961-b7fd-83259eb35f6f
+	fromColumn: 'Fact PurchaseOrders'.supplier_id
+	toColumn: 'Dim Suppliers'.supplier_id
+
+relationship 9e70036b-b87e-7b12-c741-b043d96c2ccd
+	fromColumn: 'Fact Inventory'.site_id
+	toColumn: 'Dim Site'.site_id
+
+relationship b018a31c-e319-c0d7-0035-b0ea90fcb939
+	fromColumn: 'Fact PurchaseOrders'.order_date
+	toColumn: Date.Date
+
+relationship 0aebe770-d826-50aa-e48f-4468a05de8b6
+	isActive: false
+	fromColumn: 'Fact PurchaseOrders'.expected_delivery_date
+	toColumn: Date.Date
+
+relationship bf8c2314-dd69-7182-99df-2b8f44e2a243
+	isActive: false
+	fromColumn: 'Fact PurchaseOrders'.actual_delivery_date
+	toColumn: Date.Date
+
+relationship 28466169-b981-ca54-109b-5f8ac62fbd80
+	fromColumn: 'Fact Inventory'.last_movement_date
+	toColumn: Date.Date
+
+relationship 84b93a34-e12a-2fd4-2b20-6df83b95df30
+	fromColumn: 'Fact GoodsReceipt'.receipt_match_status
+	toColumn: Date.Date
+
+relationship 4adaa3fa-c04d-b37b-1520-7c492cdb8e59
+	fromColumn: 'Fact Invoice'.invoice_date
+	toColumn: Date.Date
+
+relationship 8b3358b3-f5f5-f6b7-6ac3-f2be13f2affd
+	fromColumn: 'Fact PurchaseOrders'.material_code
+	toColumn: 'Dim MaterialCode'.material_code
+
+relationship c2a1f647-41fa-ab67-a15b-e4030922f9c2
+	fromColumn: 'Fact GoodsReceipt'.material_code
+	toColumn: 'Dim MaterialCode'.material_code
+
+relationship 9c9c5632-ad9f-3166-ca19-a192af34c8cd
+	fromColumn: 'Fact PurchaseOrders'.po_number
+	toColumn: 'Dim PurchaseOrders'.po_number
+
+relationship 1c3d6787-edbf-b779-28e1-1021759259b2
+	fromColumn: 'Fact Invoice'.po_number
+	toColumn: 'Dim PurchaseOrders'.po_number
+
+relationship 8d2f7cae-eb3c-ed3d-02fe-0ec7fca23b2b
+	fromColumn: 'Fact GoodsReceipt'.po_number
+	toColumn: 'Dim PurchaseOrders'.po_number
+

@@ -1,0 +1,107 @@
+table Date
+	lineageTag: dd1a99c7-6be9-44ea-9032-73bae049d357
+	dataCategory: Time
+
+	column Date
+		isKey
+		formatString: Short Date
+		lineageTag: e5a2bed1-b2c8-4839-8380-74e4f92db758
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Date]
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Year
+		formatString: 0
+		lineageTag: e133f652-8ffd-4a30-bc2a-6a863720e2a4
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Year]
+
+		annotation SummarizationSetBy = User
+
+	column 'Month Number'
+		formatString: 0
+		lineageTag: ca1930a6-ae7b-4ebb-ad7a-3ad665628085
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Month Number]
+
+		annotation SummarizationSetBy = User
+
+	column 'Month Name'
+		lineageTag: 210c559b-a3f0-400e-be8c-348d2435d6fa
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Month Name]
+		sortByColumn: 'Month Number'
+
+		annotation SummarizationSetBy = Automatic
+
+	column Quarter
+		lineageTag: 5ce0e625-8144-42ef-84ed-56301701daa2
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Quarter]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Month Year'
+		lineageTag: 9f63eab7-9eca-470f-82e9-a29071ae3ddc
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Month Year]
+		sortByColumn: 'Month Year Sort'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Month Year Sort'
+		formatString: 0
+		lineageTag: 8a8d463e-284c-475a-81ec-13a466b5ff57
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Month Year Sort]
+
+		annotation SummarizationSetBy = Automatic
+
+	hierarchy 'Date Hierarchy'
+		lineageTag: 2f0c415c-a49b-4182-9320-b2296b1d73e1
+
+		level Date
+			lineageTag: 72dd9d73-538d-4c79-9378-d6d89e585141
+			column: Date
+
+		level 'Month Name'
+			lineageTag: 1e3b1827-8ece-4538-9fd4-6a12cab61352
+			column: 'Month Name'
+
+		level Quarter
+			lineageTag: 34c23ee1-f239-4b4f-a4ed-1a8197fec16b
+			column: Quarter
+
+		level Year
+			lineageTag: d3602a68-c8b1-4f12-a7df-91e863868016
+			column: Year
+
+		level 'Month Year'
+			lineageTag: 2ff7b339-2824-44a2-b3e9-bbc1254234fe
+			column: 'Month Year'
+
+	partition Date = calculated
+		mode: import
+		source =
+				ADDCOLUMNS(
+				    CALENDAR(DATE(2025,09,01), DATE(2026,10,31)),
+				    "Year", YEAR([Date]),
+				    "Month Number", MONTH([Date]),
+				    "Month Name", FORMAT([Date], "MMMM"),
+				    "Month Year", FORMAT([Date], "MMM YYYY"),
+				     "Month Year Sort", YEAR([Date]) * 100 + MONTH([Date]),
+				    "Quarter", "Q" & QUARTER([Date])
+				)
+
+	annotation PBI_Id = 42a902b5c87543d19bb32222e530265c
+

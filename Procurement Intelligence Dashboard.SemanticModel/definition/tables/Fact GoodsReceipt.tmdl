@@ -1,0 +1,120 @@
+table 'Fact GoodsReceipt'
+	lineageTag: ded8d872-35a0-4e2f-b836-e92978750642
+
+	measure 'Goods Receipts with Missing POs' = ```
+			
+			COALESCE(
+			COUNTROWS(
+			  FILTER('Fact GoodsReceipt', 
+			  ISBLANK(
+			    LOOKUPVALUE(
+			        'Dim PurchaseOrders'[po_number],
+			        'Dim PurchaseOrders'[po_number],
+			        'Fact GoodsReceipt'[po_number]
+			         )
+			        )
+			     )
+			    ),
+			  0
+			)
+			    
+			   
+			        
+			```
+		formatString: 0
+		lineageTag: 9cc79d5b-84df-4d80-bb07-c65ba5387247
+
+	column goods_receipt_number
+		dataType: string
+		lineageTag: 7adfe0a6-6e6e-49bd-a112-53d35918568c
+		summarizeBy: none
+		sourceColumn: goods_receipt_number
+
+		annotation SummarizationSetBy = Automatic
+
+	column po_number
+		dataType: string
+		lineageTag: 1f9bba99-5783-4c61-a9b8-4e38fba91724
+		summarizeBy: none
+		sourceColumn: po_number
+
+		annotation SummarizationSetBy = Automatic
+
+	column supplier_id
+		dataType: string
+		lineageTag: ef75a03a-6203-49a4-9ce5-da311f424fd8
+		summarizeBy: none
+		sourceColumn: supplier_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column material_code
+		dataType: string
+		lineageTag: a2169726-7471-4f37-9067-18af9114b306
+		summarizeBy: none
+		sourceColumn: material_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column receipt_date
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 5a11839d-2e02-4ba6-a6be-0ba69c80c2bd
+		summarizeBy: none
+		sourceColumn: receipt_date
+
+		variation Variation
+			isDefault
+			relationship: 30b3fa91-3a76-4731-89f3-b2420939d3fa
+			defaultHierarchy: LocalDateTable_6e47c625-48e2-4e42-9ba0-b44e058668cb.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column received_quantity
+		dataType: int64
+		formatString: 0
+		lineageTag: 8fdd1803-cce5-423e-8734-ecefe4fe65ae
+		summarizeBy: sum
+		sourceColumn: received_quantity
+
+		annotation SummarizationSetBy = Automatic
+
+	column po_receipt_quantity
+		dataType: int64
+		formatString: 0
+		lineageTag: 4e927d1f-9f4a-4938-8fb0-48172d5e95c7
+		summarizeBy: sum
+		sourceColumn: po_receipt_quantity
+
+		annotation SummarizationSetBy = Automatic
+
+	column site_id
+		dataType: string
+		lineageTag: 166946ea-13d8-4116-8c1a-697187f2863f
+		summarizeBy: none
+		sourceColumn: site_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column receipt_match_status
+		dataType: string
+		lineageTag: 6ce35d95-baff-4519-acab-72cfd774191e
+		summarizeBy: none
+		sourceColumn: receipt_match_status
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Fact GoodsReceipt' = m
+		mode: import
+		source =
+				let
+				    Source = #"Raw GoodsReceipt"
+				in
+				    Source
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

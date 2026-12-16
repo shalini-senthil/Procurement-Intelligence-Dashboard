@@ -1,0 +1,48 @@
+table 'Fact Suppliers'
+	lineageTag: 9e80cb4b-8e0a-4546-ab10-0c3957ae245d
+
+	measure 'Average Lead Time in Days' =
+			
+			AVERAGE('Fact Suppliers'[agreed_lead_time_days])
+		lineageTag: a4b4c021-53b7-4726-a27f-b9b521cad5c5
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Supplier Spend' =
+			
+			SUM('Fact Invoice'[Invoice Value GBP])
+		formatString: "£"#,0.00;-"£"#,0.00;"£"#,0.00
+		lineageTag: 8b55c93b-f165-4915-8506-561d96ddd924
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-GB"}
+
+	column supplier_id
+		dataType: string
+		lineageTag: ce51ad01-5420-4160-a766-d870326f11a5
+		summarizeBy: none
+		sourceColumn: supplier_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column agreed_lead_time_days
+		dataType: int64
+		formatString: 0
+		lineageTag: 5373213e-c164-49a8-90bc-054e896b96db
+		summarizeBy: sum
+		sourceColumn: agreed_lead_time_days
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Fact Suppliers' = m
+		mode: import
+		source =
+				let
+				    Source = #"Raw Suppliers",
+				    #"Removed Columns" = Table.RemoveColumns(Source,{"supplier_name", "supplier_category", "region", "contract_type"})
+				in
+				    #"Removed Columns"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

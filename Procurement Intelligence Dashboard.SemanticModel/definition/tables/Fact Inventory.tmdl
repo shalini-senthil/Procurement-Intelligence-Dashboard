@@ -1,0 +1,179 @@
+table 'Fact Inventory'
+	lineageTag: e43b16ae-6634-4e3c-83d5-28ad0e1be284
+
+	measure 'Total Inventory Value' = SUM('Fact Inventory'[inventory_value])
+		lineageTag: 089f9846-bab3-4701-9403-47c3cf0258ab
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Critical Materials Below Minimum' =
+			
+			CALCULATE(
+			    DISTINCTCOUNT('Fact Inventory'[material_code]),
+			    'Fact Inventory'[stock_on_hand] < 'Fact Inventory'[minimum_stock_level],
+			    'Dim MaterialCode'[item_criticality] = "Critical"
+			)
+		formatString: 0
+		lineageTag: 3aea16bd-2616-4456-a1c7-e1d99624ec44
+
+	measure 'Materials Requiring Reorder' =
+			
+			CALCULATE(
+			   DISTINCTCOUNT('Fact Inventory'[material_code]),
+			    'Fact Inventory'[stock_on_hand] <= 'Fact Inventory'[reorder_level]
+			)
+		formatString: 0
+		lineageTag: b412fb8a-fba0-4882-abcd-daa44f183fcb
+
+	measure 'Slow Moving Stock' =
+			
+			CALCULATE(
+			    COUNTROWS('Fact Inventory'),
+			    'Fact Inventory'[stock_on_hand] >
+			        'Fact Inventory'[minimum_stock_level] * 1.5
+			)
+		formatString: 0
+		lineageTag: 2b8ed472-cdd1-4299-a9d8-5e2e055903c1
+
+	measure 'Critical Spares at Risk' =
+			
+			CALCULATE(
+			    DISTINCTCOUNT('Fact Inventory'[material_code]),
+			    'Dim MaterialCode'[item_criticality] = "Critical",
+			    'Fact Inventory'[stock_on_hand] < 'Fact Inventory'[minimum_stock_level]
+			)
+		formatString: 0
+		lineageTag: a0a75de5-9361-4ebc-9802-755d7d1fcc92
+
+	measure 'Stock Below Min Level' =
+			
+			CALCULATE(
+			    COUNTROWS('Fact Inventory'),
+			    'Fact Inventory'[stock_on_hand] < 'Fact Inventory'[minimum_stock_level]
+			)
+		formatString: 0
+		lineageTag: 8b088a2a-d9a1-492f-bc1b-b8f21c44be71
+
+	measure 'Critical Spare Risk For Table Visual' = ```
+			
+			IF(
+			    SELECTEDVALUE('Dim MaterialCode'[item_criticality]) = "Critical" &&
+			    SELECTEDVALUE('Fact Inventory'[stock_on_hand]) <
+			    SELECTEDVALUE('Fact Inventory'[minimum_stock_level]),
+			    1, 
+			    0
+			    )
+			```
+		formatString: 0
+		lineageTag: e0a98947-23a9-4506-83be-3a05a74a71c1
+
+	measure 'Stock Shortfall' =
+			
+			sum('Fact Inventory'[minimum_stock_level]) -
+			sum('Fact Inventory'[stock_on_hand])
+		formatString: 0
+		lineageTag: 4d14ddb0-8c1c-4efe-9217-8b0479e31ee8
+
+	column material_code
+		dataType: string
+		lineageTag: 83270a46-ec66-4b5d-8403-e466a5a18385
+		summarizeBy: none
+		sourceColumn: material_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column warehouse_id
+		dataType: string
+		lineageTag: 009fdf9d-2f8a-42cf-a1ac-667b7b46a67e
+		summarizeBy: none
+		sourceColumn: warehouse_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column site_id
+		dataType: string
+		lineageTag: 1985a206-4c15-4822-a1c1-86e45c244895
+		summarizeBy: none
+		sourceColumn: site_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column stock_on_hand
+		dataType: int64
+		formatString: 0
+		lineageTag: 52617644-8eb0-4652-b3ea-42b9cab91f26
+		summarizeBy: sum
+		sourceColumn: stock_on_hand
+
+		annotation SummarizationSetBy = Automatic
+
+	column minimum_stock_level
+		dataType: int64
+		formatString: 0
+		lineageTag: 8a384747-7b49-4ce9-9805-d7513d9bd28a
+		summarizeBy: sum
+		sourceColumn: minimum_stock_level
+
+		annotation SummarizationSetBy = Automatic
+
+	column reorder_level
+		dataType: int64
+		formatString: 0
+		lineageTag: aaa52b9b-e7b5-4d52-8994-f255fd5533c2
+		summarizeBy: sum
+		sourceColumn: reorder_level
+
+		annotation SummarizationSetBy = Automatic
+
+	column unit_cost
+		dataType: double
+		lineageTag: 41e72d6f-2e64-488a-a1a5-d2ddd8de04e5
+		summarizeBy: sum
+		sourceColumn: unit_cost
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column last_movement_date
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 43a05875-c156-478c-b057-738a2d9429a8
+		summarizeBy: none
+		sourceColumn: last_movement_date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column inventory_value
+		dataType: double
+		lineageTag: ac2acc39-6d0b-4fa2-8198-358d48a96fca
+		summarizeBy: sum
+		sourceColumn: inventory_value
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column stock_status
+		dataType: string
+		lineageTag: 2a21f47c-8e5b-46a5-b053-0ca579dde754
+		summarizeBy: none
+		sourceColumn: stock_status
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Fact Inventory' = m
+		mode: import
+		source =
+				let
+				    Source = #"Raw Inventory",
+				    #"Removed Columns" = Table.RemoveColumns(Source,{"warehouse_location", "item_criticality"})
+				in
+				    #"Removed Columns"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

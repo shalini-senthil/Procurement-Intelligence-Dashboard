@@ -1,0 +1,178 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 0,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 0,
+            "y": 273.59724501198815
+          },
+          "nodeIndex": "Fact Inventory",
+          "nodeLineageTag": "e43b16ae-6634-4e3c-83d5-28ad0e1be284",
+          "size": {
+            "height": 211,
+            "width": 234
+          },
+          "zIndex": 7
+        },
+        {
+          "location": {
+            "x": 320.34991652062791,
+            "y": 281.82537654479415
+          },
+          "nodeIndex": "Fact PurchaseOrders",
+          "nodeLineageTag": "fd2a2164-6f30-4e1c-9413-d00e84be81e2",
+          "size": {
+            "height": 212,
+            "width": 229
+          },
+          "zIndex": 11
+        },
+        {
+          "location": {
+            "x": 1247.6797983750655,
+            "y": 285.06709735480507
+          },
+          "nodeIndex": "Fact Suppliers",
+          "nodeLineageTag": "9e80cb4b-8e0a-4546-ab10-0c3957ae245d",
+          "size": {
+            "height": 145,
+            "width": 234
+          },
+          "zIndex": 5
+        },
+        {
+          "location": {
+            "x": 932.95652173913038,
+            "y": 278.49579573662584
+          },
+          "nodeIndex": "Fact Invoice",
+          "nodeLineageTag": "be1464a2-106f-48fe-af9e-cb45b5a081fd",
+          "size": {
+            "height": 206,
+            "width": 234
+          },
+          "zIndex": 4
+        },
+        {
+          "location": {
+            "x": 628.76792710300174,
+            "y": 277.1914479105389
+          },
+          "nodeIndex": "Fact GoodsReceipt",
+          "nodeLineageTag": "ded8d872-35a0-4e2f-b836-e92978750642",
+          "size": {
+            "height": 206,
+            "width": 234
+          },
+          "zIndex": 8
+        },
+        {
+          "location": {
+            "x": 1337.3476372479292,
+            "y": 666.40401566840819
+          },
+          "nodeIndex": "Dim Suppliers",
+          "nodeLineageTag": "29f169ee-1933-4777-812c-e8b9f033825a",
+          "size": {
+            "height": 145,
+            "width": 234
+          },
+          "zIndex": 10
+        },
+        {
+          "location": {
+            "x": 0,
+            "y": 683.55483891214476
+          },
+          "nodeIndex": "Dim Warehouse",
+          "nodeLineageTag": "1d46cde3-da94-46ba-8f4a-9661f829e1e4",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 3
+        },
+        {
+          "location": {
+            "x": 666.46240707071763,
+            "y": 0
+          },
+          "nodeIndex": "Date",
+          "nodeLineageTag": "dd1a99c7-6be9-44ea-9032-73bae049d357",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 6
+        },
+        {
+          "location": {
+            "x": 288.40579710144931,
+            "y": 701.04499931758824
+          },
+          "nodeIndex": "Dim MaterialCode",
+          "nodeLineageTag": "a9d00e3a-4b42-4354-813a-01584be78f20",
+          "size": {
+            "height": 145,
+            "width": 234
+          },
+          "zIndex": 2
+        },
+        {
+          "location": {
+            "x": 946.05658785508092,
+            "y": 692.34934714367535
+          },
+          "nodeIndex": "Dim Site",
+          "nodeLineageTag": "462afd72-700f-421c-9e00-197f4d7445c6",
+          "size": {
+            "height": 104,
+            "width": 234
+          },
+          "zIndex": 9
+        },
+        {
+          "location": {
+            "x": 598.288494027239,
+            "y": 682.20441960744347
+          },
+          "nodeIndex": "Dim PurchaseOrders",
+          "nodeLineageTag": "8b1d03b6-603b-42ef-80fc-5108c4c75563",
+          "size": {
+            "height": 104,
+            "width": 234
+          },
+          "zIndex": 1
+        },
+        {
+          "location": {
+            "x": 1531.6797983750655,
+            "y": 316.24118757201444
+          },
+          "nodeIndex": "Open PO Threshold",
+          "nodeLineageTag": "02f0a069-d046-44b7-a062-f41c22139b61",
+          "size": {
+            "height": 224,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "All tables",
+      "zoomValue": 69,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "All tables",
+  "defaultDiagram": "All tables"
+}

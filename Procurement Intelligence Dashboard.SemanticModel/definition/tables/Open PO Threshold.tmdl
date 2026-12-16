@@ -1,0 +1,26 @@
+table 'Open PO Threshold'
+	lineageTag: 02f0a069-d046-44b7-a062-f41c22139b61
+
+	measure 'Open PO Threshold Value' = SELECTEDVALUE('Open PO Threshold'[Open PO Threshold], 30)
+		formatString: 0
+		lineageTag: d8cb9711-348e-49f8-babf-c3802bb4b7c3
+
+	column 'Open PO Threshold'
+		formatString: 0
+		lineageTag: 24101208-8440-420b-b11f-fb1bc03c8e66
+		summarizeBy: none
+		sourceColumn: [Value]
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 0
+				}
+
+		annotation SummarizationSetBy = User
+
+	partition 'Open PO Threshold' = calculated
+		mode: import
+		source = GENERATESERIES(1, 90, 1)
+
+	annotation PBI_Id = 350cacc5aa554487a3e69cc647babc42
+

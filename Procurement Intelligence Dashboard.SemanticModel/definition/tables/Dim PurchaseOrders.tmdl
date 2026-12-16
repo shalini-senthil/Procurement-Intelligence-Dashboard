@@ -1,0 +1,24 @@
+table 'Dim PurchaseOrders'
+	lineageTag: 8b1d03b6-603b-42ef-80fc-5108c4c75563
+
+	column po_number
+		dataType: string
+		lineageTag: 043ef5cb-ddbb-408c-a1b6-36653b21dd80
+		summarizeBy: none
+		sourceColumn: po_number
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Dim PurchaseOrders' = m
+		mode: import
+		source =
+				let
+				    Source = #"Raw PurchaseOrders",
+				    #"Removed Other Columns" = Table.SelectColumns(Source,{"po_number"})
+				in
+				    #"Removed Other Columns"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

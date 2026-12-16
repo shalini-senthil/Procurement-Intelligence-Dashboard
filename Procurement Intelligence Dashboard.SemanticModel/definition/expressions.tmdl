@@ -1,0 +1,70 @@
+expression 'Raw Inventory' =
+		let
+		    Source = GoogleBigQuery.Database([Implementation="2.0"]),
+		    #"procurement-dashboard-509118_Database" = Source{[Name="procurement-dashboard-509118",Kind="Database"]}[Data],
+		    procurement_inventory_data_Schema = #"procurement-dashboard-509118_Database"{[Name="procurement_inventory_data",Kind="Schema"]}[Data],
+		    inventory_master_Table = procurement_inventory_data_Schema{[Name="inventory_master",Kind="Table"]}[Data]
+		in
+		    inventory_master_Table
+	lineageTag: da5a2a06-6205-4a07-b6d6-b4645eec475c
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
+expression 'Raw Invoice' =
+		let
+		    Source = GoogleBigQuery.Database([Implementation="2.0"]),
+		    #"procurement-dashboard-509118_Database" = Source{[Name="procurement-dashboard-509118",Kind="Database"]}[Data],
+		    procurement_inventory_data_Schema = #"procurement-dashboard-509118_Database"{[Name="procurement_inventory_data",Kind="Schema"]}[Data],
+		    invoice_master_Table = procurement_inventory_data_Schema{[Name="invoice_master",Kind="Table"]}[Data]
+		in
+		    invoice_master_Table
+	lineageTag: 32a2972a-b9f8-45d3-b75d-3b3767314c98
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
+expression 'Raw GoodsReceipt' =
+		let
+		    Source = GoogleBigQuery.Database([Implementation="2.0"]),
+		    #"procurement-dashboard-509118_Database" = Source{[Name="procurement-dashboard-509118",Kind="Database"]}[Data],
+		    procurement_inventory_data_Schema = #"procurement-dashboard-509118_Database"{[Name="procurement_inventory_data",Kind="Schema"]}[Data],
+		    goods_receipt_master_Table = procurement_inventory_data_Schema{[Name="goods_receipt_master",Kind="Table"]}[Data]
+		in
+		    goods_receipt_master_Table
+	lineageTag: c71dad85-cd0d-4fd9-ba55-a8c8201ce717
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
+expression 'Raw PurchaseOrders' =
+		let
+		    Source = GoogleBigQuery.Database([Implementation="2.0"]),
+		    #"procurement-dashboard-509118_Database" = Source{[Name="procurement-dashboard-509118",Kind="Database"]}[Data],
+		    procurement_inventory_data_Schema = #"procurement-dashboard-509118_Database"{[Name="procurement_inventory_data",Kind="Schema"]}[Data],
+		    purchase_order_master_Table = procurement_inventory_data_Schema{[Name="purchase_order_master",Kind="Table"]}[Data]
+		in
+		    purchase_order_master_Table
+	lineageTag: 657f9937-0133-4e48-bbd5-552a1b9faa36
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
+expression 'Raw Suppliers' =
+		let
+		    Source = GoogleBigQuery.Database([Implementation="2.0"]),
+		    #"procurement-dashboard-509118_Database" = Source{[Name="procurement-dashboard-509118",Kind="Database"]}[Data],
+		    procurement_inventory_data_Schema = #"procurement-dashboard-509118_Database"{[Name="procurement_inventory_data",Kind="Schema"]}[Data],
+		    suppliers_master_Table = procurement_inventory_data_Schema{[Name="suppliers_master",Kind="Table"]}[Data]
+		in
+		    suppliers_master_Table
+	lineageTag: 39eaa30d-a3e7-4353-8a84-20c9be28352f
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

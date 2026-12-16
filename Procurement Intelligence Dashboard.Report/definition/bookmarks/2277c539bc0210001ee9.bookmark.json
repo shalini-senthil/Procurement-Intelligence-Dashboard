@@ -1,0 +1,1191 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/bookmark/2.1.0/schema.json",
+  "displayName": "Delayed Critical Orders",
+  "name": "2277c539bc0210001ee9",
+  "options": {
+    "targetVisualNames": [
+      "815c7860a8223333ba33"
+    ],
+    "suppressData": true,
+    "preserveNewVisualVisibility": true
+  },
+  "explorationState": {
+    "version": "1.3",
+    "activeSection": "ea0e9eb61a49ca90043c",
+    "sections": {
+      "ea0e9eb61a49ca90043c": {
+        "visualContainers": {
+          "1f21868ece925c6b0953": {
+            "singleVisual": {
+              "visualType": "textbox",
+              "objects": {}
+            }
+          },
+          "bb5038dcc0c5a12ac6ea": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "715badf0667b4000e7c6",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Fact Inventory"
+                        }
+                      },
+                      "Property": "Materials Requiring Reorder"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "cardVisual",
+              "objects": {},
+              "orderBy": [
+                {
+                  "Direction": 2,
+                  "Expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Fact Inventory"
+                        }
+                      },
+                      "Property": "Materials Requiring Reorder"
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          "bafd2a4fdbdc615ba3cb": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "6c00c39179898ace5d64",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Fact PurchaseOrders"
+                        }
+                      },
+                      "Property": "Delayed Critical Orders"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "cardVisual",
+              "objects": {},
+              "orderBy": [
+                {
+                  "Direction": 2,
+                  "Expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Fact PurchaseOrders"
+                        }
+                      },
+                      "Property": "Delayed Critical Orders"
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          "ae8bdb08d4306b3ae4ce": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "c1d4d69a0e3e91d96016",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Fact PurchaseOrders"
+                        }
+                      },
+                      "Property": "Open POs > Threshold"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "cardVisual",
+              "objects": {},
+              "orderBy": [
+                {
+                  "Direction": 2,
+                  "Expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Fact PurchaseOrders"
+                        }
+                      },
+                      "Property": "Open POs > Threshold"
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          "c902879b177005d025c0": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "cc7f6cbc651438a140cd",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Fact Invoice"
+                        }
+                      },
+                      "Property": "Invoices Above PO Value"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "cardVisual",
+              "objects": {},
+              "orderBy": [
+                {
+                  "Direction": 2,
+                  "Expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Fact Invoice"
+                        }
+                      },
+                      "Property": "Invoices Above PO Value"
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          "473acb37b0a15bc77c24": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "bbd8e6fdcd06b1307532",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Fact PurchaseOrders"
+                        }
+                      },
+                      "Property": "order_status"
+                    }
+                  },
+                  "howCreated": 1
+                },
+                {
+                  "name": "9102b0173426d0492c81",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Fact PurchaseOrders"
+                        }
+                      },
+                      "Property": "po_number"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "d4cccf905b3a5389ca26",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Dim Suppliers"
+                        }
+                      },
+                      "Property": "supplier_name"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "3ee62532b8e209c898e4",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Dim MaterialCode"
+                        }
+                      },
+                      "Property": "material_code"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "2c282f6e09bba591e695",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Dim Site"
+                        }
+                      },
+                      "Property": "site_id"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "52118d2107a44783a39e",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Fact PurchaseOrders"
+                        }
+                      },
+                      "Property": "expected_delivery_date"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "f1aaff9f0de621d4847b",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Fact PurchaseOrders"
+                        }
+                      },
+                      "Property": "Delayed Days"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "182c2e1d90e468aca246",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Dim MaterialCode"
+                        }
+                      },
+                      "Property": "item_criticality"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "021eb499281a6ca8067a",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Fact PurchaseOrders"
+                        }
+                      },
+                      "Property": "actual_delivery_date"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "tableEx",
+              "objects": {}
+            }
+          },
+          "eea6e6454a7500c3d33b": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "79c066df84a19aa245e0",
+                  "type": "Advanced",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Open PO Threshold"
+                        }
+                      },
+                      "Property": "Open PO Threshold"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "slicer",
+              "objects": {
+                "merge": {
+                  "data": [
+                    {
+                      "properties": {
+                        "mode": {
+                          "expr": {
+                            "Literal": {
+                              "Value": "'Dropdown'"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              },
+              "activeProjections": {
+                "Values": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Open PO Threshold"
+                        }
+                      },
+                      "Property": "Open PO Threshold"
+                    }
+                  }
+                ]
+              },
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "e89241a6264380992e31": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "2d9af8526a0223399e95",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Fact PurchaseOrders"
+                        }
+                      },
+                      "Property": "order_status"
+                    }
+                  },
+                  "howCreated": 1
+                },
+                {
+                  "name": "e6b72eed677581dbdc90",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Dim Suppliers"
+                        }
+                      },
+                      "Property": "supplier_name"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "d0cd5dfa06a03001c42e",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Fact Invoice"
+                        }
+                      },
+                      "Property": "Invoices Above PO Value"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "barChart",
+              "objects": {},
+              "orderBy": [
+                {
+                  "Direction": 2,
+                  "Expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Fact PurchaseOrders"
+                        }
+                      },
+                      "Property": "Delayed Critical Orders"
+                    }
+                  }
+                }
+              ],
+              "activeProjections": {
+                "Category": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Dim Suppliers"
+                        }
+                      },
+                      "Property": "supplier_name"
+                    }
+                  }
+                ]
+              },
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "4d943155bc1839c4d158": {
+            "singleVisual": {
+              "visualType": "actionButton",
+              "objects": {}
+            }
+          },
+          "815c7860a8223333ba33": {
+            "singleVisual": {
+              "visualType": "actionButton",
+              "objects": {}
+            }
+          },
+          "369cd44b79466ea0997e": {
+            "singleVisual": {
+              "visualType": "actionButton",
+              "objects": {}
+            }
+          },
+          "53519da010eb23d8b217": {
+            "singleVisual": {
+              "visualType": "actionButton",
+              "objects": {}
+            }
+          },
+          "d732cccf330eceb4a7cd": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "644b96400ba7e2004394",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Fact PurchaseOrders"
+                        }
+                      },
+                      "Property": "Delayed Critical Orders"
+                    }
+                  },
+                  "howCreated": 1
+                },
+                {
+                  "name": "b0e33db2a5cab1600217",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Fact Inventory"
+                        }
+                      },
+                      "Property": "Reorder Required Flag"
+                    }
+                  },
+                  "howCreated": 1
+                },
+                {
+                  "name": "af962e77b93bce0a5eec",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Fact Inventory"
+                        }
+                      },
+                      "Property": "Reorder Required Flag"
+                    }
+                  },
+                  "howCreated": 1
+                },
+                {
+                  "name": "771f9283d041bc3c3582",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Fact PurchaseOrders"
+                        }
+                      },
+                      "Property": "order_status"
+                    }
+                  },
+                  "howCreated": 1
+                },
+                {
+                  "name": "b197e19be4572dc68366",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Fact PurchaseOrders"
+                        }
+                      },
+                      "Property": "Material Reorder Required"
+                    }
+                  },
+                  "howCreated": 1
+                },
+                {
+                  "name": "26cd6bbe8148c153aaa9",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Dim MaterialCode"
+                        }
+                      },
+                      "Property": "material_code"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "473b5c4c096e505b14e4",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Dim Site"
+                        }
+                      },
+                      "Property": "site_id"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "5c5a5c7fe356aeb33842",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Dim Warehouse"
+                        }
+                      },
+                      "Property": "warehouse_location"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "c41e9df3059605a89cdc",
+                  "type": "Advanced",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Fact Inventory"
+                        }
+                      },
+                      "Property": "stock_on_hand"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "dd049dbc6bd3a14e5830",
+                  "type": "Advanced",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Fact Inventory"
+                        }
+                      },
+                      "Property": "reorder_level"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "5037743253a019160da8",
+                  "type": "Advanced",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Fact Inventory"
+                        }
+                      },
+                      "Property": "minimum_stock_level"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "1869b7ef32200d0071a7",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Fact Inventory"
+                        }
+                      },
+                      "Property": "stock_status"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "b49dc8f6080696eb0822",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Dim MaterialCode"
+                        }
+                      },
+                      "Property": "item_criticality"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "tableEx",
+              "objects": {},
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "d7c2c3e31b690c793e92": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "644b96400ba7e2004394",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Fact PurchaseOrders"
+                        }
+                      },
+                      "Property": "Delayed Critical Orders"
+                    }
+                  },
+                  "howCreated": 1
+                },
+                {
+                  "name": "b0e33db2a5cab1600217",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Fact Inventory"
+                        }
+                      },
+                      "Property": "Reorder Required Flag"
+                    }
+                  },
+                  "howCreated": 1
+                },
+                {
+                  "name": "af962e77b93bce0a5eec",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Fact Inventory"
+                        }
+                      },
+                      "Property": "Reorder Required Flag"
+                    }
+                  },
+                  "howCreated": 1
+                },
+                {
+                  "name": "771f9283d041bc3c3582",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Fact PurchaseOrders"
+                        }
+                      },
+                      "Property": "order_status"
+                    }
+                  },
+                  "howCreated": 1
+                },
+                {
+                  "name": "b197e19be4572dc68366",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Fact PurchaseOrders"
+                        }
+                      },
+                      "Property": "Material Reorder Required"
+                    }
+                  },
+                  "howCreated": 1
+                },
+                {
+                  "name": "edc6b48b002768db9bd0",
+                  "type": "Advanced",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Fact PurchaseOrders"
+                        }
+                      },
+                      "Property": "PO Value GBP"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "98032387c9258c48cad6",
+                  "type": "Advanced",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Fact Invoice"
+                        }
+                      },
+                      "Property": "Invoice Value GBP"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "d277071ac62b30e092d7",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Fact Invoice"
+                        }
+                      },
+                      "Property": "po_number"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "842463e624b32b509be2",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Dim Suppliers"
+                        }
+                      },
+                      "Property": "supplier_name"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "747ef773907060cb0c52",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Fact Invoice"
+                        }
+                      },
+                      "Property": "invoice_number"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "46f8cd24140ac1011aea",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Fact Invoice"
+                        }
+                      },
+                      "Property": "Invoice Variance"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "tableEx",
+              "objects": {},
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "f2a69f04429800b7d5cc": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "85b9bbe4c3a510172448",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Fact PurchaseOrders"
+                        }
+                      },
+                      "Property": "Open POs > Threshold"
+                    }
+                  },
+                  "howCreated": 1
+                },
+                {
+                  "name": "14825d6cece7207010c0",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Fact PurchaseOrders"
+                        }
+                      },
+                      "Property": "po_number"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "b6d57e1419c11ce17c79",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Fact PurchaseOrders"
+                        }
+                      },
+                      "Property": "order_status"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "8bf3fee47a0ed411417c",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Fact PurchaseOrders"
+                        }
+                      },
+                      "Property": "order_date"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "c418666ac22a07db5c12",
+                  "type": "Advanced",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Fact PurchaseOrders"
+                        }
+                      },
+                      "Property": "PO Value GBP"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "93f3ff40cd181dd0b4bb",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Open PO Threshold"
+                        }
+                      },
+                      "Property": "Open PO Threshold Value"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "da9099cbcc3587b49a45",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Fact PurchaseOrders"
+                        }
+                      },
+                      "Property": "Order Age"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "tableEx",
+              "objects": {},
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "41746505bd071dad4013": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "9f367fa0b1b82bd20b06",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Dim Site"
+                        }
+                      },
+                      "Property": "site_id"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "89214ae1477e2279806a",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Fact PurchaseOrders"
+                        }
+                      },
+                      "Property": "Open POs > Threshold"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "columnChart",
+              "objects": {},
+              "activeProjections": {
+                "Category": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Dim Site"
+                        }
+                      },
+                      "Property": "site_id"
+                    }
+                  }
+                ]
+              },
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "c19549e649a50806c71b": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "4017832db03e73746d97",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Dim Site"
+                        }
+                      },
+                      "Property": "site_id"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "354bd2173c06bd8db7c3",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Fact Inventory"
+                        }
+                      },
+                      "Property": "Materials Requiring Reorder"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "columnChart",
+              "objects": {},
+              "activeProjections": {
+                "Category": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Dim Site"
+                        }
+                      },
+                      "Property": "site_id"
+                    }
+                  }
+                ]
+              },
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "ef9d9da52a73175ecb55": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "008b7c5cd186a0531777",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Dim Site"
+                        }
+                      },
+                      "Property": "site_id"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "acde84065d84ed02ee26",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Fact PurchaseOrders"
+                        }
+                      },
+                      "Property": "Delayed Critical Orders"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "columnChart",
+              "objects": {},
+              "activeProjections": {
+                "Category": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Dim Site"
+                        }
+                      },
+                      "Property": "site_id"
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "objects": {
+      "merge": {
+        "outspacePane": [
+          {
+            "properties": {
+              "expanded": {
+                "expr": {
+                  "Literal": {
+                    "Value": "true"
+                  }
+                }
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}

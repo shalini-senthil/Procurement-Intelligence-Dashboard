@@ -1,0 +1,121 @@
+supplier_id,supplier_name,supplier_category,region,contract_type,agreed_lead_time_days
+SUP-0088,Vertex Technical,Chemical Supplier,Europe,Spot Purchase,7
+SUP-0036,NorthStar Equipment,Chemical Supplier,Europe,Long-Term Contract,10
+SUP-0103,Meridian Trading,Chemical Supplier,Asia Pacific,Call-Off Contract,10
+SUP-0109,Omega International,Chemical Supplier,Middle East,Framework Agreement,10
+SUP-0002,Crown Equipment,Chemical Supplier,Asia Pacific,Framework Agreement,10
+SUP-0001,PetroTech Solutions,Chemical Supplier,Asia Pacific,Call-Off Contract,14
+SUP-0077,Vertex Supply,Chemical Supplier,UK & Ireland,Framework Agreement,14
+SUP-0091,Omega Energy Services,Chemical Supplier,Asia Pacific,Framework Agreement,14
+SUP-0013,Crown Engineering,Chemical Supplier,Europe,Long-Term Contract,21
+SUP-0066,Vertex Solutions,Chemical Supplier,Europe,Call-Off Contract,21
+SUP-0024,Falcon Solutions,Chemical Supplier,UK & Ireland,Long-Term Contract,21
+SUP-0010,PetroTech Equipment,Chemical Supplier,Europe,Call-Off Contract,21
+SUP-0114,Omega Trading,Chemical Supplier,Europe,Framework Agreement,21
+SUP-0038,Meridian International,Chemical Supplier,Europe,Framework Agreement,28
+SUP-0015,Crown Trading,Chemical Supplier,UK & Ireland,Framework Agreement,28
+SUP-0092,Meridian Trading,Chemical Supplier,UK & Ireland,Call-Off Contract,30
+SUP-0072,Gulf Industrial Equipment,Industrial Distributor,Europe,Call-Off Contract,10
+SUP-0043,Titan Solutions,Industrial Distributor,UK & Ireland,Call-Off Contract,10
+SUP-0046,Orion Process Systems,Industrial Distributor,Europe,Call-Off Contract,14
+SUP-0027,Nexus Engineering,Industrial Distributor,UK & Ireland,Spot Purchase,14
+SUP-0067,Falcon Industrial,Industrial Distributor,Europe,Framework Agreement,14
+SUP-0014,Crown International,Industrial Distributor,UK & Ireland,Framework Agreement,14
+SUP-0053,Nexus Trading,Industrial Distributor,North America,Framework Agreement,14
+SUP-0100,PetroTech Technical,Industrial Distributor,North America,Spot Purchase,14
+SUP-0070,Omega Supply,Industrial Distributor,UK & Ireland,Call-Off Contract,14
+SUP-0037,Falcon Industrial,Industrial Distributor,UK & Ireland,Call-Off Contract,14
+SUP-0101,Meridian Industrial,Industrial Distributor,UK & Ireland,Long-Term Contract,21
+SUP-0093,Meridian Trading,Industrial Distributor,Middle East,Spot Purchase,21
+SUP-0007,PetroTech Engineering,Industrial Distributor,Middle East,Call-Off Contract,21
+SUP-0080,Titan Technical,Industrial Distributor,North America,Spot Purchase,21
+SUP-0079,BlueRock Supply,Industrial Distributor,UK & Ireland,Spot Purchase,21
+SUP-0049,Titan Supply,Industrial Distributor,Europe,Framework Agreement,28
+SUP-0086,Titan Energy Services,Industrial Distributor,Middle East,Spot Purchase,28
+SUP-0051,Crown Industrial,Industrial Distributor,Asia Pacific,Spot Purchase,28
+SUP-0026,Titan Process Systems,Industrial Distributor,UK & Ireland,Call-Off Contract,28
+SUP-0105,Meridian Trading,Industrial Distributor,Asia Pacific,Long-Term Contract,30
+SUP-0064,Orion Equipment,Industrial Distributor,Europe,Framework Agreement,60
+SUP-0115,BlueRock Solutions,MRO Supplier,Europe,Framework Agreement,7
+SUP-0031,Omega Process Systems,MRO Supplier,UK & Ireland,Spot Purchase,7
+SUP-0059,Crown Technical,MRO Supplier,Asia Pacific,Framework Agreement,10
+SUP-0058,Gulf Industrial Industrial,MRO Supplier,Asia Pacific,Call-Off Contract,10
+SUP-0104,NorthStar Energy Services,MRO Supplier,Middle East,Framework Agreement,14
+SUP-0042,Crown Equipment,MRO Supplier,UK & Ireland,Call-Off Contract,14
+SUP-0050,Crown Engineering,MRO Supplier,UK & Ireland,Call-Off Contract,14
+SUP-0082,Omega Technical,MRO Supplier,Europe,Framework Agreement,14
+SUP-0113,BlueRock Engineering,MRO Supplier,Europe,Framework Agreement,14
+SUP-0017,BlueRock Equipment,MRO Supplier,Asia Pacific,Call-Off Contract,14
+SUP-0106,Meridian Supply,MRO Supplier,Asia Pacific,Spot Purchase,21
+SUP-0062,Crown Industrial,MRO Supplier,UK & Ireland,Framework Agreement,21
+SUP-0078,Atlas Industrial,MRO Supplier,Middle East,Long-Term Contract,21
+SUP-0071,Meridian Equipment,MRO Supplier,Europe,Call-Off Contract,21
+SUP-0012,Orion International,MRO Supplier,North America,Framework Agreement,21
+SUP-0054,Omega Trading,MRO Supplier,UK & Ireland,Call-Off Contract,21
+SUP-0074,PetroTech Supply,MRO Supplier,UK & Ireland,Call-Off Contract,30
+SUP-0032,Atlas Energy Services,MRO Supplier,UK & Ireland,Framework Agreement,30
+SUP-0099,Apex Solutions,MRO Supplier,UK & Ireland,Call-Off Contract,30
+SUP-0047,Omega Supply,MRO Supplier,UK & Ireland,Framework Agreement,45
+SUP-0023,Gulf Industrial Energy Services,MRO Supplier,UK & Ireland,Call-Off Contract,45
+SUP-0061,Falcon Technical,MRO Supplier,Asia Pacific,Spot Purchase,60
+SUP-0005,Omega Process Systems,OEM,Middle East,Spot Purchase,7
+SUP-0033,PetroTech Technical,OEM,UK & Ireland,Long-Term Contract,7
+SUP-0075,Titan Technical,OEM,UK & Ireland,Framework Agreement,7
+SUP-0110,Titan Industrial,OEM,UK & Ireland,Long-Term Contract,7
+SUP-0055,Omega Equipment,OEM,Asia Pacific,Framework Agreement,7
+SUP-0030,Omega Engineering,OEM,UK & Ireland,Call-Off Contract,10
+SUP-0056,NorthStar Solutions,OEM,North America,Framework Agreement,10
+SUP-0107,Crown Process Systems,OEM,North America,Spot Purchase,10
+SUP-0073,Omega Equipment,OEM,UK & Ireland,Spot Purchase,10
+SUP-0068,Nexus Supply,OEM,Middle East,Call-Off Contract,10
+SUP-0089,Crown Energy Services,OEM,Middle East,Framework Agreement,14
+SUP-0008,Titan Trading,OEM,Europe,Spot Purchase,14
+SUP-0035,Falcon Solutions,OEM,Middle East,Framework Agreement,14
+SUP-0076,Omega Engineering,OEM,UK & Ireland,Framework Agreement,14
+SUP-0084,Meridian Equipment,OEM,Europe,Framework Agreement,21
+SUP-0003,Titan Equipment,OEM,UK & Ireland,Framework Agreement,21
+SUP-0009,Gulf Industrial International,OEM,UK & Ireland,Framework Agreement,21
+SUP-0085,Apex Solutions,OEM,Asia Pacific,Framework Agreement,21
+SUP-0016,Meridian Supply,OEM,Asia Pacific,Framework Agreement,21
+SUP-0098,Titan Engineering,OEM,Middle East,Long-Term Contract,21
+SUP-0020,Omega Solutions,OEM,Middle East,Spot Purchase,21
+SUP-0044,Vertex Solutions,OEM,UK & Ireland,Framework Agreement,21
+SUP-0120,PetroTech Equipment,OEM,Middle East,Long-Term Contract,21
+SUP-0087,PetroTech Trading,OEM,Asia Pacific,Call-Off Contract,28
+SUP-0011,BlueRock International,OEM,Middle East,Call-Off Contract,28
+SUP-0041,Gulf Industrial Technical,OEM,UK & Ireland,Framework Agreement,30
+SUP-0097,Atlas Engineering,OEM,UK & Ireland,Call-Off Contract,30
+SUP-0111,Atlas Solutions,OEM,Middle East,Long-Term Contract,45
+SUP-0119,Atlas Supply,OEM,Europe,Spot Purchase,60
+SUP-0039,Atlas International,Safety Supplier,North America,Long-Term Contract,7
+SUP-0065,Nexus Solutions,Safety Supplier,North America,Spot Purchase,10
+SUP-0081,Orion Supply,Safety Supplier,North America,Call-Off Contract,10
+SUP-0116,BlueRock Trading,Safety Supplier,Europe,Framework Agreement,14
+SUP-0019,Meridian Supply,Safety Supplier,UK & Ireland,Long-Term Contract,14
+SUP-0118,PetroTech Solutions,Safety Supplier,Asia Pacific,Spot Purchase,21
+SUP-0096,Vertex Energy Services,Safety Supplier,Middle East,Framework Agreement,21
+SUP-0069,PetroTech Energy Services,Safety Supplier,UK & Ireland,Framework Agreement,28
+SUP-0094,Nexus Solutions,Safety Supplier,North America,Framework Agreement,28
+SUP-0060,Titan International,Safety Supplier,Middle East,Call-Off Contract,30
+SUP-0095,Falcon Trading,Safety Supplier,UK & Ireland,Framework Agreement,30
+SUP-0040,Apex Trading,Safety Supplier,North America,Long-Term Contract,30
+SUP-0048,Falcon Industrial,Safety Supplier,UK & Ireland,Call-Off Contract,60
+SUP-0045,NorthStar Solutions,Specialist Contractor,Europe,Call-Off Contract,10
+SUP-0108,Titan International,Specialist Contractor,UK & Ireland,Call-Off Contract,14
+SUP-0004,Omega Solutions,Specialist Contractor,Europe,Framework Agreement,14
+SUP-0006,Falcon International,Specialist Contractor,North America,Long-Term Contract,14
+SUP-0034,BlueRock Energy Services,Specialist Contractor,Middle East,Spot Purchase,14
+SUP-0029,BlueRock Process Systems,Specialist Contractor,UK & Ireland,Framework Agreement,21
+SUP-0102,Gulf Industrial Solutions,Specialist Contractor,North America,Framework Agreement,21
+SUP-0090,Meridian Trading,Specialist Contractor,UK & Ireland,Spot Purchase,21
+SUP-0112,Crown Process Systems,Specialist Contractor,UK & Ireland,Long-Term Contract,21
+SUP-0057,BlueRock Trading,Specialist Contractor,North America,Framework Agreement,21
+SUP-0018,PetroTech Engineering,Specialist Contractor,UK & Ireland,Long-Term Contract,21
+SUP-0025,Crown Technical,Specialist Contractor,North America,Long-Term Contract,21
+SUP-0021,BlueRock Technical,Specialist Contractor,UK & Ireland,Long-Term Contract,28
+SUP-0117,NorthStar Equipment,Specialist Contractor,Asia Pacific,Long-Term Contract,28
+SUP-0052,Gulf Industrial Engineering,Specialist Contractor,UK & Ireland,Spot Purchase,28
+SUP-0083,Gulf Industrial Solutions,Specialist Contractor,UK & Ireland,Spot Purchase,30
+SUP-0063,Nexus Solutions,Specialist Contractor,Europe,Framework Agreement,30
+SUP-0028,Meridian Energy Services,Specialist Contractor,UK & Ireland,Call-Off Contract,30
+SUP-0022,Nexus Energy Services,Specialist Contractor,Asia Pacific,Call-Off Contract,30
